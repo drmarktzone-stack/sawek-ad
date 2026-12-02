@@ -7,6 +7,7 @@ import { LOCALES } from "@/lib/i18n";
 import { useI18n } from "./i18n-provider";
 import { LangLink } from "./lang-link";
 import { FunctionMenuLinks } from "./function-rail";
+import { Mark } from "@/components/landing/mark";
 import { UrlIngest } from "./url-ingest";
 import { cn } from "@/lib/utils";
 import { beginNewCampaign } from "@/lib/empty-campaign";
@@ -123,11 +124,11 @@ export function Header() {
       <UrlIngest />
       <div className="h-px w-full bg-gradient-to-r from-transparent via-lime to-transparent" />
       <div className="mx-auto flex max-w-[92rem] min-w-0 items-center gap-2 px-3 py-2 sm:py-2.5">
-        <LangLink href="/dashboard" className="flex min-w-0 shrink flex-col leading-tight pe-1">
-          <span className="truncate font-[family-name:var(--font-display-he)] text-lg font-bold tracking-tight text-ink sm:text-xl">
-            {t("brand.name")}
+        <LangLink href="/" className="sk-hdr-brand flex min-w-0 shrink items-center gap-2.5 pe-1" aria-label="SAWEK AD">
+          <Mark />
+          <span dir="ltr" className="text-[15px] font-semibold tracking-[0.06em] text-ink">
+            SAWEK<i className="ms-1 not-italic font-medium text-teal">AD</i>
           </span>
-          <span className="brand-kicker truncate text-[11px] font-semibold text-teal sm:text-xs">{t("os.kicker")}</span>
         </LangLink>
 
         <nav className="ms-2 hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto xl:flex" aria-label={t("os.kicker")}>

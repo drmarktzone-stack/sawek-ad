@@ -13,7 +13,7 @@ function Art({ brand, className, children }: { brand: Brand; className?: string;
   const showImg = brand.image && !broken;
   return (
     <div
-      className={`ad-art ${className ?? ""}`}
+      className={`ad-art ${showImg ? "has-img" : ""} ${className ?? ""}`}
       style={{
         ["--h" as string]: h,
       }}

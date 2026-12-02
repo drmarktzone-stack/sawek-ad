@@ -302,3 +302,7 @@ body:has(.sk) { background: #090c11; }
   .sk-cards > div:hover { animation-play-state: running, paused; }
 }
 @keyframes skFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+.ad-art.has-img .ad-art-shade { background: linear-gradient(180deg, rgba(8,12,18,.35), rgba(8,12,18,.72)); }
+.ad-art.has-img .ad-mono { display: none; }
+.ad-ig-art.has-img .ad-art-img { filter: blur(2px) saturate(.9); transform: scale(1.06); }

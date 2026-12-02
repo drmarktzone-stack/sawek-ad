@@ -2,42 +2,42 @@
 
 :root {
   /* Mohtawak operator — lime on charcoal, off-white boards. Not Mohtwa cobalt. */
-  --ink: #0e1210;
-  --ink-soft: #161c18;
-  --navy: #111814;
-  --navy-deep: #0a0d0b;
-  --navy-soft: #1f6b38;
-  --ivory: #f3f5ec;
-  --background: #f3f5ec;
-  --background-deep: #e7eadc;
-  --foreground: #111814;
-  --muted: #5c675e;
-  --muted-soft: #8a938b;
+  --ink: #0d141c;
+  --ink-soft: #151d27;
+  --navy: #0f1720;
+  --navy-deep: #090c11;
+  --navy-soft: #14795a;
+  --ivory: #f4f6f8;
+  --background: #f4f6f8;
+  --background-deep: #e8ecf0;
+  --foreground: #0f1720;
+  --muted: #5b6676;
+  --muted-soft: #8793a3;
   --surface: #ffffff;
   --card: #ffffff;
   --paper: #ffffff;
-  --teal: #1f6b38;
-  --teal-soft: #18582e;
-  --teal-mist: rgba(31, 107, 56, 0.12);
-  --lime: #c8f247;
-  --lime-deep: #b6e03a;
-  --lime-ink: #0e1210;
+  --teal: #14795a;
+  --teal-soft: #0f6148;
+  --teal-mist: rgba(20, 121, 90, 0.12);
+  --lime: #4ade9b;
+  --lime-deep: #35c785;
+  --lime-ink: #05150d;
   --yellow: #c8f247;
   --gold: var(--lime);
-  --gold-soft: #e3f99a;
-  --gold-mist: rgba(200, 242, 71, 0.28);
-  --sand: #eef1e4;
-  --mint: #e8f2c8;
-  --lavender: #e8f2c8;
+  --gold-soft: #b8f3d7;
+  --gold-mist: rgba(74, 222, 155, 0.25);
+  --sand: #eef2f5;
+  --mint: #e3f5ec;
+  --lavender: #e3f5ec;
   --peach: #f3c4b4;
-  --violet: #1f6b38;
+  --violet: #14795a;
   --coral: #c43b32;
   --coral-soft: #d45a4e;
   --coral-mist: rgba(196, 59, 50, 0.12);
-  --cream: #f7f8f2;
+  --cream: #f7f9fa;
   --line: rgba(14, 18, 16, 0.1);
   --danger: #c43b32;
-  --ok: #1f6b38;
+  --ok: #14795a;
   --warn: #b8860b;
   --radius-ctrl: 16px;
   --radius-card: 22px;
@@ -82,7 +82,7 @@
   --color-omni-black: var(--navy);
   --color-omni-surface: var(--surface);
   --color-omni-card: var(--card);
-  --font-sans: var(--font-heebo), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-noto-ar), var(--font-heebo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-he), ui-serif, Georgia, "Times New Roman", serif;
 }
 
@@ -727,3 +727,27 @@ body {
   text-align: center;
   color: var(--muted);
 }
+
+/* ---- unified look for inner pages: calmer weights + dark app header ---- */
+.font-black, .font-extrabold { font-weight: 600 !important; }
+.font-bold { font-weight: 600 !important; }
+html[lang="ar"] body, html[lang="he"] body { font-weight: 400; }
+
+.scan-sticky { background: #090c11 !important; color: #eef2f8; border-color: rgba(255, 255, 255, 0.09) !important; backdrop-filter: none; }
+.scan-sticky .text-navy, .scan-sticky .text-ink { color: #eef2f8 !important; }
+.scan-sticky .text-muted, .scan-sticky .text-muted-soft { color: #9aa7b8 !important; }
+.scan-sticky .text-teal { color: #4ade9b !important; }
+.scan-sticky .bg-white, .scan-sticky .bg-white\/92 { background: #11171f !important; }
+.scan-sticky .bg-\[var\(--ivory\)\] { background: #090c11 !important; }
+.scan-sticky [class*="border-[var(--ink)]"] { border-color: rgba(255, 255, 255, 0.16) !important; border-width: 1px !important; background: #11171f !important; }
+.scan-sticky input { color: #eef2f8 !important; }
+.scan-sticky input::placeholder { color: #66758a !important; }
+.scan-sticky label { color: #cfd8e5 !important; font-weight: 500 !important; }
+.scan-sticky a:hover, .scan-sticky button:hover { color: inherit; }
+.scan-sticky nav a, .scan-sticky nav button { color: #b3bfce; }
+.scan-sticky nav a:hover, .scan-sticky nav button:hover { background: rgba(255, 255, 255, 0.06) !important; color: #fff; }
+.scan-sticky .bg-teal { background: rgba(74, 222, 155, 0.16) !important; color: #4ade9b !important; }
+.scan-sticky .hover\:bg-mint\/70:hover, .scan-sticky .hover\:bg-mint\/60:hover { background: rgba(255, 255, 255, 0.06) !important; }
+.scan-sticky .os-more { background: #11171f !important; border-color: rgba(255,255,255,.12) !important; }
+.scan-sticky [class*="border-[var(--line)]"] { border-color: rgba(255, 255, 255, 0.1) !important; }
+main [class*="border-[var(--ink)]"], main [class*="border-ink"] { border-color: rgba(15, 23, 32, 0.14) !important; border-width: 1px !important; box-shadow: 0 10px 30px -18px rgba(15, 23, 32, 0.25); }

@@ -47,12 +47,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: result ? result.error : "timeout", host: inspected.url.hostname });
     }
     const f = result.fields;
-    const name = (f.businessName || result.scanTruth?.identityName || cleanName(result.title || "")).trim();
+    const JUNK = /redirect|הפניה מחדש|إعادة توجيه|just a moment|access denied|403|404|error|שגיאה|خطأ|attention required|login|sign in/i;
+    let name = (f.businessName || result.scanTruth?.identityName || cleanName(result.title || "")).trim();
+    if (!name || JUNK.test(name) || !/^[\p{L}\p{N}]/u.test(name) || /עמוד הבית|דף הבית|home ?page|الصفحة الرئيسية|الرئيسية/i.test(name)) name = "";
+    if (!name) return NextResponse.json({ ok: false, error: "empty", host: inspected.url.hostname });
+    const rawCity = (f.location || "").split(/[,،\n]/)[0]?.trim() ?? "";
+    const city = /\d|מתחם|רחוב|street|\bst\b|center|centre|building|בניין|شارع|مجمع/i.test(rawCity) || rawCity.length > 24 ? "" : rawCity;
     return NextResponse.json({
       ok: true,
       host: inspected.url.hostname.replace(/^www\./, ""),
       name: name.slice(0, 48),
-      city: (f.location || "").split(/[,،\n]/)[0]?.trim().slice(0, 32) ?? "",
+      city,
       category: (f.category || "").slice(0, 80),
       description: (f.description || "").slice(0, 240),
       image: result.ogImage || result.images?.[0] || "",

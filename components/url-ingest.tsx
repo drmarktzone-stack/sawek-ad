@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Globe, Link2 } from "lucide-react";
 import type { ClientBrandKit, IngestedDocument, IngestTag, MediaAssetMeta } from "@/lib/types";
@@ -80,6 +80,22 @@ export function UrlIngest() {
   const [brandKit, setBrandKit] = useState<ClientBrandKit>({ colors: [], source: "none" });
   const [posts, setPosts] = useState<{ id: string; text: string; image?: string; include: boolean }[]>([]);
 
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (autoRan.current || typeof window === "undefined") return;
+    const q = new URLSearchParams(window.location.search).get("scan");
+    if (!q) return;
+    autoRan.current = true;
+    const u = new URL(window.location.href);
+    u.searchParams.delete("scan");
+    window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    setTimeout(() => {
+      setValue(q);
+      void scan(undefined, q);
+    }, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function patchRow(id: string, p: Partial<IngestReviewRow>) {
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...p, missing: !(p.value ?? r.value).trim() } : r)));
   }
@@ -92,9 +108,9 @@ export function UrlIngest() {
     setBrandKit({ colors: [], source: "none" });
   }
 
-  async function scan(e?: FormEvent) {
+  async function scan(e?: FormEvent, override?: string) {
     e?.preventDefault();
-    const rawUrl = value.trim();
+    const rawUrl = (override ?? value).trim();
     setError("");
     // New scan must not keep previous business fields / images.
     clearScanState();
