@@ -110,7 +110,7 @@ export function slimCampaignForStorage(pack: CampaignPack): CampaignPack {
 export function loadLocale(): Locale {
   const v = canUse() ? localStorage.getItem(K.locale) : null;
   if (v === "he" || v === "ar" || v === "en") return v;
-  return "he";
+  return "ar";
 }
 
 export function saveLocale(locale: Locale) {

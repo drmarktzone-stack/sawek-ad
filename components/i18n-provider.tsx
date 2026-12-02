@@ -33,7 +33,7 @@ function applyDocumentLocale(locale: Locale) {
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const client = useIsClient();
   const pathname = usePathname();
-  const [locale, setLocaleState] = useState<Locale>("he");
+  const [locale, setLocaleState] = useState<Locale>("ar");
   const [ready, setReady] = useState(false);
 
   if (client && !ready) {

@@ -115,7 +115,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
 
-  if (pathname.startsWith("/lp/")) return null;
+  if (pathname.startsWith("/lp/") || pathname === "/") return null;
 
   return (
     <>
@@ -234,7 +234,7 @@ export function Header() {
 export function Footer() {
   const { t } = useI18n();
   const pathname = usePathname();
-  if (pathname.startsWith("/lp/")) return null;
+  if (pathname.startsWith("/lp/") || pathname === "/") return null;
   return (
     <footer className="has-dock mt-auto bg-[var(--navy-deep)] py-12 text-center text-sm text-white/60">
       <p className="mb-2 font-[family-name:var(--font-display-he)] text-xl font-bold text-white">

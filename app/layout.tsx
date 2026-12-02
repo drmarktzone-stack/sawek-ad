@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Cairo, Fraunces, Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { Amiri, Cairo, Fraunces, Frank_Ruhl_Libre, Heebo, Inter, Noto_Sans_Arabic } from "next/font/google";
 import { I18nProvider } from "@/components/i18n-provider";
 import { Footer, Header } from "@/components/header";
 import { AuthProvider } from "@/components/auth-provider";
@@ -39,6 +39,18 @@ const amiri = Amiri({
   display: "swap",
 });
 
+const notoAr = Noto_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  variable: "--font-noto-ar",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
@@ -54,10 +66,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="he"
+      lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className={`${heebo.variable} ${cairo.variable} ${frankRuhl.variable} ${fraunces.variable} ${amiri.variable} h-full antialiased`}
+      className={`${heebo.variable} ${cairo.variable} ${frankRuhl.variable} ${fraunces.variable} ${amiri.variable} ${notoAr.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -69,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var s=localStorage.getItem("omniad-locale");var l=(q==="ar"||q==="he"||q==="en")?q:(s==="ar"||s==="he"||s==="en")?s:"he";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";if(!q){var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(history.state,"",u.pathname+u.search+u.hash);}localStorage.setItem("omniad-locale",l);}catch(e){}})();`,
+            __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var s=localStorage.getItem("omniad-locale");var l=(q==="ar"||q==="he"||q==="en")?q:(s==="ar"||s==="he"||s==="en")?s:"ar";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";if(!q){var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(history.state,"",u.pathname+u.search+u.hash);}localStorage.setItem("omniad-locale",l);}catch(e){}})();`,
           }}
         />
       </head>

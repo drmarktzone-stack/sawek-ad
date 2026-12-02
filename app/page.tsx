@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { HomeStudio } from "@/components/home-studio";
+import { Landing } from "@/components/landing/landing";
 import { marketingMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = marketingMetadata({
   path: "/",
-  title: "SAWEK AD — سوِّق إعلانك بنفسك / סאווק",
+  title: "SAWEK AD — إعلانات جاهزة بالعربية والعبرية والإنجليزية",
   description:
-    "SAWEK AD: paste a business website, get finished ads for Facebook, Instagram, TikTok and WhatsApp in Hebrew and Arabic, plus a landing page and download. No invented ROAS.",
+    "الصقوا رابط موقعكم واحصلوا على إعلانات فيسبوك وإنستغرام ورسالة واتساب بالعربية والعبرية والإنجليزية. מדביקים קישור ומקבלים מודעות בשלוש שפות. Paste your link, get ads in three languages.",
 });
 
 export default function HomePage() {
-  return <HomeStudio />;
+  return <Landing />;
 }
